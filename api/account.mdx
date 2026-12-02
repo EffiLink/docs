@@ -1,0 +1,239 @@
+---
+title: "Account Information"
+---
+
+## Authentication
+
+Obtain information about the company, team, and account. An account belongs to a team, and each account can correspond to one or more teams.
+
+---
+
+## Get Account Information
+
+`POST /v5/system/account/info/get`
+
+Return the company-related information and the company points.
+
+### Response
+
+<ResponseField name="code" type="int">
+  `200` on success.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Empty string on success; an error description on failure.
+</ResponseField>
+
+<ResponseField name="companyName" type="string">
+  Company name.
+</ResponseField>
+
+<ResponseField name="companyAddress" type="string">
+  Company address.
+</ResponseField>
+
+<ResponseField name="contactName" type="string">
+  Contact person's name.
+</ResponseField>
+
+<ResponseField name="contactDepartment" type="string">
+  The department where the contact person works.
+</ResponseField>
+
+<ResponseField name="contactTitle" type="string">
+  Contact person's title.
+</ResponseField>
+
+<ResponseField name="contactEmail" type="string">
+  Contact person's email address.
+</ResponseField>
+
+<ResponseField name="contactTel" type="string">
+  Fixed-line telephone
+</ResponseField>
+
+<ResponseField name="contactMobile" type="string">
+  Mobile phone number.
+</ResponseField>
+
+<ResponseField name="availableStart" type="int">
+  Service start time. Unix timestamp in milliseconds (for example, 1761199614000).
+</ResponseField>
+
+<ResponseField name="availableEnd" type="int">
+  Service end time. Unix timestamp in milliseconds (for example, 1761199614000).
+</ResponseField>
+
+<ResponseField name="accountStatus" type="int">
+  Account status.
+</ResponseField>
+
+<ResponseField name="totalChargePoint" type="int">
+  Mail points.
+</ResponseField>
+
+<ResponseField name="totalSmsChargePoint" type="int">
+  Text message points.
+</ResponseField>
+
+<ResponseField name="totalRmsChargePoint" type="int">
+  Video message points.
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/account/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{}'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "companyName": "xxx",
+  "companyAddress": "xxx",
+  "contactName": "xxx",
+  "contactDepartment": "xxx",
+  "contactTitle": "xxx",
+  "contactEmail": "xxx@easeye.net",
+  "contactTel": "xxx",
+  "contactMobile": "xxx",
+  "availableStart": 1697731200000,
+  "availableEnd": 1882886400000,
+  "accountStatus": 2,
+  "totalChargePoint": 10000,
+  "totalSmsChargePoint": 1000,
+  "totalRmsChargePoint": 1000
+}
+```
+
+---
+
+## Get Team Information
+
+`POST /v5/system/team/info/get`
+
+Return the team-related information and the team points.
+
+### Response
+
+<ResponseField name="code" type="int">
+  `200` on success.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Empty string on success; an error description on failure.
+</ResponseField>
+
+<ResponseField name="teamName" type="string">
+  Team name.
+</ResponseField>
+
+<ResponseField name="teamDescription" type="string">
+  Team description.
+</ResponseField>
+
+<ResponseField name="adminMailAudit" type="int">
+  Is it necessary to submit for administrator review. 0 - No, 1 - Yes.
+</ResponseField>
+
+<ResponseField name="totalChargePoint" type="int">
+  Mail points.
+</ResponseField>
+
+<ResponseField name="totalSmsChargePoint" type="int">
+  Text message points.
+</ResponseField>
+
+<ResponseField name="totalRmsChargePoint" type="int">
+  Video message points.
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/team/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{}'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "teamName": "xxx",
+  "teamDescription": "xxx",
+  "adminMailAudit": 1,
+  "totalChargePoint": 1000,
+  "totalSmsChargePoint": 100,
+  "totalRmsChargePoint": 100
+}
+```
+
+---
+
+## Get User Information
+
+`POST /v5/system/user/info/get`
+
+Return the user-related information.
+
+### Request Body
+
+<ParamField body="userName" type="string">
+  User name. Query results based on the name containing this value. Optional.
+</ParamField>
+
+### Response
+
+<ResponseField name="code" type="int">
+  `200` on success.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Empty string on success; an error description on failure.
+</ResponseField>
+
+<ResponseField name="lists" type="array[object]">
+  The array of relevant user information.
+
+  <Expandable title="user information object">
+    <ResponseField name="userName" type="string">
+      Username.
+    </ResponseField>
+
+    <ResponseField name="contactName" type="string">
+      User nickname.
+    </ResponseField>
+
+    <ResponseField name="contactEmail" type="string">
+      The user's email address.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/user/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{
+    "userName": "xxx"
+  }'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "lists": [
+        {
+            "userName": "xxx",
+            "contactName": "xxx",
+            "contactEmail": "xxx@easeye.net"
+        }
+    ]
+}
+```

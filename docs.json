@@ -134,7 +134,8 @@
                 "group": "Accounts and Settings",
                 "pages": [
                   "api/senders",
-                  "api/webhook-config"
+                  "api/webhook-config",
+                  "api/account"
                 ]
               },
               {
@@ -262,7 +263,8 @@
                 "group": "账户与设置",
                 "pages": [
                   "zh/api/senders",
-                  "zh/api/webhook-config"
+                  "zh/api/webhook-config",
+                  "zh/api/account"
                 ]
               },
               {

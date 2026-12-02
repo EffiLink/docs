@@ -1,0 +1,239 @@
+---
+title: "账户信息"
+---
+
+## 概述
+
+获取公司、团队、账号信息。账号从属于团队，每个账号可对应一个或多个团队。
+
+---
+
+## 获取公司信息
+
+`POST /v5/system/account/info/get`
+
+返回公司相关信息和公司点数。
+
+### 响应
+
+<ResponseField name="code" type="int">
+  成功时为 `200`。
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  成功时为空字符串;失败时为错误描述。
+</ResponseField>
+
+<ResponseField name="companyName" type="string">
+  公司名字。
+</ResponseField>
+
+<ResponseField name="companyAddress" type="string">
+  公司地址。
+</ResponseField>
+
+<ResponseField name="contactName" type="string">
+  联系人名字。
+</ResponseField>
+
+<ResponseField name="contactDepartment" type="string">
+  联系人所在部门。
+</ResponseField>
+
+<ResponseField name="contactTitle" type="string">
+  联系人头衔。
+</ResponseField>
+
+<ResponseField name="contactEmail" type="string">
+  联系人邮箱。
+</ResponseField>
+
+<ResponseField name="contactTel" type="string">
+  固定电话。
+</ResponseField>
+
+<ResponseField name="contactMobile" type="string">
+  手机号码。
+</ResponseField>
+
+<ResponseField name="availableStart" type="int">
+  服务开始时间。以毫秒为单位的 Unix 时间戳(例如 1761199614000)。
+</ResponseField>
+
+<ResponseField name="availableEnd" type="int">
+  服务结束时间。以毫秒为单位的 Unix 时间戳(例如 1761199614000)。
+</ResponseField>
+
+<ResponseField name="accountStatus" type="int">
+  账户状态。
+</ResponseField>
+
+<ResponseField name="totalChargePoint" type="int">
+  邮件点数。
+</ResponseField>
+
+<ResponseField name="totalSmsChargePoint" type="int">
+  文本短信点数。
+</ResponseField>
+
+<ResponseField name="totalRmsChargePoint" type="int">
+  视频短信点数。
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/account/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{}'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "companyName": "亿业云科技",
+  "companyAddress": "上海市浦东新区xxx",
+  "contactName": "xxx",
+  "contactDepartment": "xxx",
+  "contactTitle": "xxx",
+  "contactEmail": "xxx@easeye.net",
+  "contactTel": "xxx",
+  "contactMobile": "xxx",
+  "availableStart": 1697731200000,
+  "availableEnd": 1882886400000,
+  "accountStatus": 2,
+  "totalChargePoint": 10000,
+  "totalSmsChargePoint": 1000,
+  "totalRmsChargePoint": 1000
+}
+```
+
+---
+
+## 获取团队信息
+
+`POST /v5/system/team/info/get`
+
+返回团队相关信息和团队点数。
+
+### 响应
+
+<ResponseField name="code" type="int">
+  成功时为 `200`。
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  成功时为空字符串;失败时为错误描述。
+</ResponseField>
+
+<ResponseField name="teamName" type="string">
+  团队名字。
+</ResponseField>
+
+<ResponseField name="teamDescription" type="string">
+  团队描述。
+</ResponseField>
+
+<ResponseField name="adminMailAudit" type="int">
+  是否需要提交管理员审核 0无需、1需要。
+</ResponseField>
+
+<ResponseField name="totalChargePoint" type="int">
+  邮件点数。
+</ResponseField>
+
+<ResponseField name="totalSmsChargePoint" type="int">
+  文本短信点数。
+</ResponseField>
+
+<ResponseField name="totalRmsChargePoint" type="int">
+  视频短信点数。
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/team/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{}'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "teamName": "xxx团队",
+  "teamDescription": "xxx账户初始化默认团队",
+  "adminMailAudit": 1,
+  "totalChargePoint": 1000,
+  "totalSmsChargePoint": 100,
+  "totalRmsChargePoint": 100
+}
+```
+
+---
+
+## 获取用户信息
+
+`POST /v5/system/user/info/get`
+
+返回用户相关信息。
+
+### 请求体
+
+<ParamField body="userName" type="string">
+  用户名称。按名称包含此值查询结果，选填。
+</ParamField>
+
+### 响应
+
+<ResponseField name="code" type="int">
+  成功时为 `200`。
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  成功时为空字符串;失败时为错误描述。
+</ResponseField>
+
+<ResponseField name="lists" type="array[object]">
+  相关的用户信息数组。
+
+  <Expandable title="用户信息 对象">
+    <ResponseField name="userName" type="string">
+      用户名。
+    </ResponseField>
+
+    <ResponseField name="contactName" type="string">
+      用户昵称。
+    </ResponseField>
+
+    <ResponseField name="contactEmail" type="string">
+      用户的邮箱。
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/user/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{
+    "userName": "xxx"
+  }'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "lists": [
+        {
+            "userName": "xxx",
+            "contactName": "xxx",
+            "contactEmail": "xxx@easeye.net"
+        }
+    ]
+}
+```
