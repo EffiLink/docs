@@ -4,6 +4,17 @@ sidebarTitle: "发送事务短信"
 description: "了解如何使用 EffiLink REST API 向一个或多个收件人发送事务性短信（验证码、通知、发货提醒等）。"
 ---
 
+## 开始之前
+
+<Steps>
+  <Step title="获取 API 密钥">
+    从您的 EffiLink 账户中[获取API 密钥](/zh/docs/api-keys)。
+  </Step>
+  <Step title="添加签名">
+    在“设置—发送配置—[短信配置](https://app.effilink.co/setting/smsSetting)”中新增签名，一个账号可以拥有多个短信签名，新签名需经过人工审核，待签名状态变成绿色后才可使用。（新签名需提交运营商审核，一般审核时间为1个工作日）
+  </Step>
+</Steps>
+
 EffiLink 短信 API 让你可以将时效性文本消息直接发送到用户的手机。常见用例包括用于两因素身份验证的一次性验证码（OTP）、订单和发货通知、预约提醒以及服务告警。单次 API 调用可以针对一个收件人，也可同时针对一个号码列表。
 
 <Note>
