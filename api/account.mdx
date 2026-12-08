@@ -117,6 +117,16 @@ curl --request POST \
 
 Return the team-related information and the team points.
 
+### Request Parameters
+
+<ParamField body="teamName" type="string">
+  Team name. Query results based on the name containing this value. Optional.
+</ParamField>
+
+<ParamField body="allTeam" type="boolean">
+  Set to `true` to return tasks across all teams in your account. Defaults to `false` (current team only).
+</ParamField>
+
 ### Response
 
 <ResponseField name="code" type="int">

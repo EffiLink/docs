@@ -117,6 +117,16 @@ curl --request POST \
 
 返回团队相关信息和团队点数。
 
+### 请求参数
+
+<ParamField body="teamName" type="string">
+  团队名称。按名称包含此值查询结果，选填。
+</ParamField>
+
+<ParamField body="allTeam" type="boolean">
+  设置为 `true` 返回您账户中所有团队的任务。默认为 `false`(仅当前团队)。
+</ParamField>
+
 ### 响应
 
 <ResponseField name="code" type="int">
