@@ -247,3 +247,101 @@ curl --request POST \
     ]
 }
 ```
+
+---
+
+## Get Bill Stats
+
+`POST /v5/system/bill/stats/get`
+
+Return the consumption bill information related to the team, which can be aggregated by day or by month.
+
+### Request Body
+
+<ParamField body="startDate" type="string" required>
+  Start of the date range to query, in YYYY-MM-DD format. This date is inclusive.
+</ParamField>
+
+<ParamField body="endDate" type="string" required>
+  End of the date range to query, in YYYY-MM-DD format. This date is inclusive.
+</ParamField>
+
+<ParamField body="dateType" type="string">
+  Statistical time type to query: DAY - query by day; MONTH - query by month. Default is MONTH.
+</ParamField>
+
+<ParamField body="teamName" type="string">
+  Team name. Query results based on the name containing this value. Optional.
+</ParamField>
+
+<ParamField body="allTeam" type="boolean">
+  Set to `true` to return information across all teams in your account. Defaults to `false` (current team only).
+</ParamField>
+
+### Response
+
+<ResponseField name="code" type="int">
+  `200` on success.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Empty string on success; an error description on failure.
+</ResponseField>
+
+<ResponseField name="totalRecords" type="int">
+  Total number of tasks matching the filter criteria.
+</ResponseField>
+
+<ResponseField name="bills" type="array[object]">
+  Array of bill statistics objects, grouped by time.
+
+  <Expandable title="bills[] properties">
+    <ResponseField name="billDateTime" type="string">
+      Statistics time. Query by day in YYYY-MM-DD format; query by month in YYYY-MM format.
+    </ResponseField>
+
+    <ResponseField name="billList" type="array[object]">
+      The team-related billing status at the specified statistical time.
+
+      <Expandable title="billList[] properties">
+        <ResponseField name="teamName" type="string">
+          Team name.
+        </ResponseField>
+
+        <ResponseField name="emailUsePoint" type="int">
+          Email uses points.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/team/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{
+    "startDate": "2025-05-01",
+    "endDate": "2025-05-31"
+  }'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "bills": [
+        {
+            "billDateTime": "2025-05",
+            "billList": [
+                {
+                    "teamName": "xxx",
+                    "emailUsePoint": 100
+                }
+            ]
+        }
+  ],
+  "totalRecords": 1
+}
+```
