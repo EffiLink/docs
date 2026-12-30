@@ -247,3 +247,101 @@ curl --request POST \
     ]
 }
 ```
+
+---
+
+## 查询账单统计
+
+`POST /v5/system/bill/stats/get`
+
+返回团队相关的消费账单情况，可按天或按月统计。
+
+### 请求参数
+
+<ParamField body="startDate" type="string" required>
+  要查询的时间范围的起始时间（包含此天）。YYYY-MM-DD格式。
+</ParamField>
+
+<ParamField body="endDate" type="string" required>
+  要查询的时间范围的结束时间（包含此天）。YYYY-MM-DD格式。
+</ParamField>
+
+<ParamField body="dateType" type="string">
+  要查询的统计时间类型：DAY-按天查询；MONTH-按月查询。默认为MONTH
+</ParamField>
+
+<ParamField body="teamName" type="string">
+  团队名称。按名称包含此值查询结果，选填。
+</ParamField>
+
+<ParamField body="allTeam" type="boolean">
+  设置为 `true` 返回您账户中所有团队的信息。默认为 `false`(仅当前团队)。
+</ParamField>
+
+### 响应
+
+<ResponseField name="code" type="int">
+  成功时为 `200`。
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  成功时为空字符串;失败时为错误描述。
+</ResponseField>
+
+<ResponseField name="totalRecords" type="int">
+  符合请求过滤条件的账单统计总数。
+</ResponseField>
+
+<ResponseField name="bills" type="array[object]">
+  账单统计对象数组，按时间分组。
+
+  <Expandable title="bills[] 属性">
+    <ResponseField name="billDateTime" type="string">
+      统计时间。按天查询，YYYY-MM-DD格式；按月查询，YYYY-MM格式。
+    </ResponseField>
+
+    <ResponseField name="billList" type="array[object]">
+      该统计时间下，团队相关的消费账单情况。
+
+      <Expandable title="billList[] 属性">
+        <ResponseField name="teamName" type="string">
+          团队名字。
+        </ResponseField>
+
+        <ResponseField name="emailUsePoint" type="int">
+          邮件使用点数。
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+```python
+curl --request POST \
+  --url https://api.effilink.co/v5/system/team/info/get \
+  --header 'Content-Type: application/json' \
+  --header 'ApiKey: YOUR_API_KEY' \
+  --data '{
+    "startDate": "2025-05-01",
+    "endDate": "2025-05-31"
+  }'
+```
+
+```json Response
+{
+  "code": 200,
+  "message": "",
+  "bills": [
+        {
+            "billDateTime": "2025-05",
+            "billList": [
+                {
+                    "teamName": "xxx团队",
+                    "emailUsePoint": 100
+                }
+            ]
+        }
+  ],
+  "totalRecords": 1
+}
+```
